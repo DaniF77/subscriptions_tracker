@@ -1,0 +1,55 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+
+<!-- NAVBAR -->
+<div class="d-flex justify-content-end mb-4">
+
+    <a href="{% url 'home' %}" class="btn btn-success me-2">Главная</a>
+    <a href="{% url 'analytics' %}" class="btn btn-outline-dark me-2">Аналитика</a>
+    <a href="{% url 'settings' %}" class="btn btn-outline-dark me-2">Настройки</a>
+    <a href="{% url 'profile' %}" class="btn btn-outline-dark">Профиль</a>
+
+</div>
+
+<!-- ЗАГОЛОВОК -->
+<div class="text-center mb-5">
+    <h1 class="display-4">Добро пожаловать 👋</h1>
+    <p class="text-muted">Управляй своими подписками удобно и быстро</p>
+</div>
+
+<!-- ОСНОВНОЙ КОНТЕНТ -->
+<div class="row">
+
+    <!-- ЛЕВАЯ ЧАСТЬ -->
+    <div class="col-md-6">
+
+        <div class="d-grid gap-4">
+
+            <a href="{% url 'add_subscription' %}" class="btn btn-primary btn-lg p-4">
+                ➕ Добавить подписку
+            </a>
+
+            <a href="{% url 'subscriptions' %}" class="btn btn-dark btn-lg p-4">
+                📋 Мои подписки
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- ПРАВАЯ ЧАСТЬ -->
+    <div class="col-md-6">
+        <div class="card p-4 shadow-sm">
+            <h5>Информация</h5>
+            <p class="text-muted">
+                Здесь позже можно вывести статистику, напоминания или любую полезную инфу.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

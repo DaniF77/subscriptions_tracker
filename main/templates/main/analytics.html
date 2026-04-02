@@ -1,0 +1,104 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Аналитика{% endblock %}
+
+{% block content %}
+
+<!-- ВЕРХ -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div class="fw-bold fs-5"
+         style="border-bottom: 3px solid #198754; display: inline-block; padding-bottom: 2px;">
+        Аналитика расходов
+    </div>
+
+    <div class="d-flex">
+
+        <a href="{% url 'home' %}" class="btn btn-outline-dark me-2">Главная</a>
+        <a href="{% url 'analytics' %}" class="btn btn-success me-2">Аналитика</a>
+        <a href="{% url 'settings' %}" class="btn btn-outline-dark me-2">Настройки</a>
+        <a href="{% url 'profile' %}" class="btn btn-outline-dark">Профиль</a>
+
+    </div>
+
+</div>
+
+<!-- СТАТИСТИКА -->
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h6 class="text-muted">Всего подписок</h6>
+            <h3>2</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h6 class="text-muted">Расход в месяц</h6>
+            <h3>698 ₽</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h6 class="text-muted">Самая дорогая</h6>
+            <h3>Яндекс Плюс</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- PIE CHART -->
+<div class="card p-4 shadow-sm mb-4">
+
+    <h5 class="mb-3">Распределение расходов</h5>
+
+    <div style="max-width: 250px; margin: 0 auto;">
+        <canvas id="expenseChart"></canvas>
+    </div>
+
+</div>
+
+<!-- ИНСАЙТЫ -->
+<div class="card p-4 shadow-sm">
+
+    <h5 class="mb-3">Инсайты</h5>
+
+    <ul class="mb-0">
+        <li>📈 Больше всего денег уходит на Яндекс Плюс</li>
+        <li>📉 МТС Premium занимает меньшую долю бюджета</li>
+    </ul>
+
+</div>
+
+<!-- CHART.JS -->
+<script>
+const ctx = document.getElementById('expenseChart');
+
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: ['Яндекс Плюс', 'МТС Premium'],
+        datasets: [{
+            data: [399, 299],
+            backgroundColor: ['#198754', '#0d6efd']
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    boxWidth: 12,
+                    padding: 10
+                }
+            }
+        }
+    }
+});
+</script>
+
+{% endblock %}

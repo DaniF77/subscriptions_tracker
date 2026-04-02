@@ -1,0 +1,32 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+
+<div class="row">
+
+    <!-- ЛЕВАЯ ЧАСТЬ -->
+    <div class="col-md-6 d-flex flex-column justify-content-center">
+
+        <a href="{% url 'login' %}" class="btn btn-primary btn-lg mb-3">
+            Вход
+        </a>
+
+        <a href="{% url 'register' %}" class="btn btn-outline-dark btn-lg">
+            Регистрация
+        </a>
+
+    </div>
+
+    <!-- ПРАВАЯ ЧАСТЬ -->
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5>Новости проекта</h5>
+            <p>Добавили систему подписок</p>
+            <p>Новый дизайн интерфейса</p>
+            <p>Поддержка аналитики</p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

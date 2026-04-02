@@ -1,0 +1,79 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Мои подписки{% endblock %}
+
+{% block content %}
+
+<!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <!-- ЛЕВАЯ ЧАСТЬ -->
+    <div class="fw-bold fs-5"
+         style="border-bottom: 3px solid #198754; display: inline-block; padding-bottom: 2px;">
+        Мои подписки
+    </div>
+
+    <!-- НАВБАР -->
+    <div class="d-flex">
+
+        <a href="{% url 'home' %}" class="btn btn-outline-dark me-2">Главная</a>
+        <a href="{% url 'analytics' %}" class="btn btn-outline-dark me-2">Аналитика</a>
+        <a href="{% url 'settings' %}" class="btn btn-outline-dark me-2">Настройки</a>
+        <a href="{% url 'profile' %}" class="btn btn-outline-dark">Профиль</a>
+
+    </div>
+
+</div>
+
+<!-- ТАБЛИЦА -->
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>Название</th>
+                    <th>Стоимость</th>
+                    <th>Категория</th>
+                    <th>Статус</th>
+                    <th class="text-end">Действия</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Яндекс Плюс</td>
+                    <td>399 ₽</td>
+                    <td>Развлечения</td>
+                    <td><span class="badge bg-success">Активна</span></td>
+                    <td class="text-end">
+                        <a href="#" class="btn btn-sm btn-outline-primary">
+                            Редактировать
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>МТС Premium</td>
+                    <td>299 ₽</td>
+                    <td>Связь</td>
+                    <td><span class="badge bg-success">Активна</span></td>
+                    <td class="text-end">
+                        <a href="#" class="btn btn-sm btn-outline-primary">
+                            Редактировать
+                        </a>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

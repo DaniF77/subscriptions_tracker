@@ -1,0 +1,54 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Добавление подписки{% endblock %}
+
+{% block content %}
+
+<!-- ВЕРХНЯЯ ПАНЕЛЬ: слева заголовок, справа навбар -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <!-- ЛЕВО: НЕКЛИКАБЕЛЬНЫЙ ЗАГОЛОВОК -->
+    <div class="fw-bold fs-5"
+         style="border-bottom: 3px solid #198754; display: inline-block; padding-bottom: 2px;">
+        Добавление подписки
+    </div>
+
+    <!-- ПРАВО: НАВБАР -->
+    <div class="d-flex">
+
+        <a href="{% url 'home' %}" class="btn btn-outline-dark me-2">Главная</a>
+        <a href="{% url 'analytics' %}" class="btn btn-outline-dark me-2">Аналитика</a>
+        <a href="{% url 'settings' %}" class="btn btn-outline-dark me-2">Настройки</a>
+        <a href="{% url 'profile' %}" class="btn btn-outline-dark">Профиль</a>
+
+    </div>
+
+</div>
+
+<!-- ФОРМА -->
+<div class="card p-4 shadow-sm mx-auto" style="max-width: 500px;">
+
+    <input class="form-control mb-3" placeholder="Название / сервис">
+
+    <input class="form-control mb-3" placeholder="Стоимость" type="number">
+
+    <input class="form-control mb-3" placeholder="Категория">
+
+    <input class="form-control mb-4" placeholder="Статус">
+
+    <!-- КНОПКИ -->
+    <div class="d-flex justify-content-between">
+
+        <a href="{% url 'subscriptions' %}" class="btn btn-success">
+            Добавить
+        </a>
+
+        <a href="{% url 'home' %}" class="btn btn-outline-danger">
+            Отменить
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

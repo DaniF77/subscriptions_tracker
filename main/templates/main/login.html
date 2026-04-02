@@ -1,0 +1,22 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center">
+
+    <div class="card p-4" style="width: 350px;">
+
+        <h3 class="mb-3">Вход</h3>
+
+        <input class="form-control mb-2" placeholder="Логин">
+        <input class="form-control mb-3" placeholder="Пароль" type="password">
+
+        <a href="{% url 'home' %}" class="btn btn-primary w-100">
+            Войти
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
